@@ -120,7 +120,7 @@
             font-size: 15px !important;
         }
 
-        #resetBtn, #shareBtn {
+        #resetBtn {
             background: transparent;
             border: 1px solid rgba(126,184,232,0.06);
             color: rgb(85,126,162);
@@ -129,11 +129,11 @@
             font-size: 12px;
             transition: border-color 0.2s, color 0.2s, transform 0.1s;
         }
-        #resetBtn:hover, #shareBtn:hover {
+        #resetBtn:hover {
             border-color: rgba(126,184,232,0.18);
             color: #7eb8e8;
         }
-        #resetBtn:active, #shareBtn:active { transform: scale(0.97); }
+        #resetBtn:active { transform: scale(0.97); }
 
         /* ── プリセット SAVE / EDIT ── */
         #saveBtn {
@@ -514,19 +514,6 @@
                     </div>
                 </div>
 
-                <!-- シェアボタン -->
-                <button id="shareBtn"
-                        class="w-full flex items-center justify-center gap-2 py-[9px] rounded-xl"
-                        style="font-size:11px; font-weight:600; letter-spacing:0.18em;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor" stroke-width="2"
-                         stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-                    </svg>
-                    SHARE TIMER
-                </button>
             </div>
 
             <!-- タイトル (ボトムブランドラベル) -->
@@ -678,7 +665,6 @@
         const progressPie         = document.getElementById('progress-pie');
         const startBtn            = document.getElementById('startBtn');
         const resetBtn            = document.getElementById('resetBtn');
-        const shareBtn            = document.getElementById('shareBtn');
         const fullscreenBtn       = document.getElementById('fullscreenBtn');
         const fsIconExpand        = document.getElementById('fsIconExpand');
         const fsIconShrink        = document.getElementById('fsIconShrink');
@@ -1156,8 +1142,6 @@
             volumeValueDisplay.innerText = `Volume ${e.target.value}%`;
         });
 
-        shareBtn.onclick = () => showToast("SHARE: COMING SOON");
-
         // ── ヘルプオーバーレイ ──
         const helpOverlay = document.getElementById('help-overlay');
         const helpBtn     = document.getElementById('helpBtn');
@@ -1534,7 +1518,7 @@
         // Bug1修正: アラーム中クリックをリセットに転送
         window.addEventListener('click', (e) => {
             if (!timerCenter.classList.contains('animate-flash')) return;
-            const ignored = [startBtn, resetBtn, shareBtn, volumeSlider, soundToggle, fullscreenBtn];
+            const ignored = [startBtn, resetBtn, volumeSlider, soundToggle, fullscreenBtn];
             if (ignored.some(el => el?.contains(e.target))) return;
             resetBtn.click();
         });
