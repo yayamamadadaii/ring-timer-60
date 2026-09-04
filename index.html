@@ -889,6 +889,7 @@
             // EDITボタン: プリセットなしは非表示
             editBtn.style.visibility = presets.length === 0 ? 'hidden' : 'visible';
             updateSaveBtn();
+            updateLoopBtn(); // プリセット増減に応じてループボタンの有効/無効を同期
         }
 
         /** SAVE: 現在の分をプリセットに追加 */
